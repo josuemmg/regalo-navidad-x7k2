@@ -15,7 +15,7 @@
     },
     {
       "titulo": "Mensaje de amor",
-      "texto": "Amo tu risa y cómo haces que cualquier día malo se vuelva bueno.",
+      "texto": "Amo tu sonrisa y cuando me das abrazos, me hace sentir muy feliz.",
       "emoji": "😍",
       "imagen": ""
     },
@@ -32,6 +32,12 @@
       "imagen": ""
     },
     {
+      "titulo": "Promesa",
+      "texto": "Prometo escuchar tu historia favorita una vez más. 😂",
+      "emoji": "🤝",
+      "imagen": ""
+    },
+    {
       "titulo": "Cupón de masajito",
       "texto": "Canjeable por un masaje de 10 minutos. Mis manos no son infinitas. 💆‍♀️",
       "emoji": "💆‍♀️",
@@ -39,14 +45,8 @@
     },
     {
       "titulo": "Cupón de postre",
-      "texto": "Hoy te invito a tu postre favorito. 🍰",
+      "texto": "Valido para a tu postre favorito. 🍰",
       "emoji": "🍰",
-      "imagen": ""
-    },
-    {
-      "titulo": "Promesa",
-      "texto": "Prometo escuchar tu historia favorita una vez más. 😂",
-      "emoji": "🤝",
       "imagen": ""
     },
     {
