@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calendario de Adviento</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Quicksand', Arial, sans-serif;
+      color: #fff;
+      background: linear-gradient(180deg, #0b1d3a, #1b2a5e 55%, #5a1f4a);
+      background-attachment: fixed;
+      overflow-x: hidden
+    }
+
+    #nieve {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1
+    }
+
+    .luces {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 26px;
+      z-index: 5;
+      background: radial-gradient(circle at 10px 12px, #ff4d6d 5px, transparent 6px) 0 0/60px 26px, radial-gradient(circle at 30px 16px, #ffd166 5px, transparent 6px) 0 0/60px 26px, radial-gradient(circle at 50px 12px, #4cc9f0 5px, transparent 6px) 0 0/60px 26px;
+      animation: p 1.6s infinite alternate
+    }
+
+    @keyframes p {
+      from {
+        opacity: .55
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    .t {
+      font-family: 'Pacifico', cursive
+    }
+
+    #portada {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 30%, #3b2a7a, #0b1d3a 70%)
+    }
+
+    #portada h1 {
+      font-size: clamp(2rem, 7vw, 4rem);
+      color: #ffd6e0;
+      text-shadow: 0 0 20px #ff4d6d;
+      line-height: 1.3;
+      margin-bottom: 14px
+    }
+
+    #portada p {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      max-width: 520px;
+      margin-bottom: 28px;
+      color: #e7e7ff
+    }
+
+    .cor {
+      font-size: 4rem;
+      animation: l 1.2s infinite
+    }
+
+    @keyframes l {
+      50% {
+        transform: scale(1.25)
+      }
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font: 700 1.15rem inherit;
+      font-family: inherit;
+      padding: 16px 34px;
+      border-radius: 50px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      box-shadow: 0 8px 24px rgba(255, 77, 109, .5)
+    }
+
+    #app {
+      display: none;
+      position: relative;
+      z-index: 3;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 50px 16px 60px;
+      text-align: center
+    }
+
+    #app h2 {
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      color: #ffd6e0;
+      margin-bottom: 6px;
+      text-shadow: 0 0 14px #ff4d6d
+    }
+
+    .sub {
+      margin-bottom: 26px;
+      color: #cfd3ff
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px
+    }
+
+    @media(max-width:560px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px
+      }
+    }
+
+    .pu {
+      aspect-ratio: 1;
+      border: 2px solid rgba(255, 255, 255, .35);
+      border-radius: 16px;
+      cursor: pointer;
+      position: relative;
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.6rem, 6vw, 2.6rem);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #c9184a, #7b1230);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .4)
+    }
+
+    .pu:nth-child(3n+2) {
+      background: linear-gradient(145deg, #2a9d8f, #176a60)
+    }
+
+    .pu:nth-child(3n) {
+      background: linear-gradient(145deg, #e0a526, #a8730e)
+    }
+
+    .pu::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(90deg, transparent 46%, rgba(255, 255, 255, .55) 46% 54%, transparent 54%)
+    }
+
+    .pu span {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .6)
+    }
+
+    .pu.b {
+      filter: grayscale(.55) brightness(.7)
+    }
+
+    .pu.b::after {
+      content: "🔒";
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      font-size: 1rem;
+      z-index: 2
+    }
+
+    .pu.h {
+      animation: g 1.4s infinite alternate;
+      border-color: #ffd166
+    }
+
+    @keyframes g {
+      from {
+        box-shadow: 0 0 6px #ffd166
+      }
+
+      to {
+        box-shadow: 0 0 28px #ffd166, 0 0 48px #ff4d6d
+      }
+    }
+
+    .pu.a {
+      background: linear-gradient(145deg, #fff1f3, #ffd6e0);
+      color: #c9184a
+    }
+
+    .pu.a::before {
+      display: none
+    }
+
+    .pu.a span {
+      text-shadow: none
+    }
+
+    .pu.s {
+      animation: s .45s
+    }
+
+    @keyframes s {
+
+      20%,
+      60% {
+        transform: translateX(-7px)
+      }
+
+      40%,
+      80% {
+        transform: translateX(7px)
+      }
+    }
+
+    #aviso {
+      position: fixed;
+      left: 50%;
+      bottom: 30px;
+      transform: translate(-50%, 120px);
+      z-index: 40;
+      background: #fff;
+      color: #c9184a;
+      font-weight: 700;
+      padding: 14px 22px;
+      border-radius: 30px;
+      transition: transform .35s;
+      max-width: 90vw;
+      text-align: center
+    }
+
+    #aviso.v {
+      transform: translate(-50%, 0)
+    }
+
+    #modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(5, 8, 25, .8)
+    }
+
+    #modal.v {
+      display: flex
+    }
+
+    .tj {
+      position: relative;
+      width: min(480px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #fff, #ffe3ea);
+      color: #4a1230;
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      animation: ap .45s
+    }
+
+    @keyframes ap {
+      from {
+        transform: scale(.6) rotate(-4deg);
+        opacity: 0
+      }
+    }
+
+    .tj .d {
+      font-family: 'Pacifico', cursive;
+      color: #c9184a;
+      font-size: 1.3rem
+    }
+
+    .tj h3 {
+      font-size: 1.5rem;
+      margin: 6px 0 12px
+    }
+
+    .tj img {
+      max-width: 100%;
+      max-height: 42vh;
+      border-radius: 14px;
+      margin-bottom: 14px
+    }
+
+    .tj .e {
+      font-size: 4rem;
+      margin-bottom: 8px
+    }
+
+    .tj p {
+      font-size: 1.1rem;
+      line-height: 1.55
+    }
+
+    .x {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #c9184a
+    }
+
+    #mus {
+      position: fixed;
+      top: 38px;
+      right: 14px;
+      z-index: 50;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font-size: 1.3rem;
+      background: rgba(255, 255, 255, .9);
+      display: none
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="nieve"></canvas>
+  <div class="luces"></div><button id="mus">🔊</button>
+  <section id="portada">
+    <div class="cor">❤️🎄</div>
+    <h1 class="t">Ya es Diciembre, Mi Princesa Hermosa</h1>
+    <p>Hice algo especial para ti: 24 días, 24 regalos y un solo corazón que te admira muchísimo.</p>
+    <button class="btn" id="entrar">Da clic y descubre qué regalos habrá para ti 🎁</button>
+  </section>
+  <main id="app">
+    <h2 class="t" id="enc"></h2>
+    <p class="sub">Cada día se abre una puerta nueva. ¡No vale hacer trampa!</p>
+    <div class="grid" id="grid"></div>
+  </main>
+  <div id="modal">
+    <div class="tj" id="tj"></div>
+  </div>
+  <div id="aviso"></div>
+  <script>
+    const D = {{ datos| tojson }}, BASE = "{{ base }}", PRUEBA = {{ 'true' if prueba else 'false' }};
+    const $ = i => document.getElementById(i);
+    let hoy = new Date(); const q = new URLSearchParams(location.search).get('dia');
+    if (PRUEBA && q) hoy = new Date(hoy.getFullYear(), 11, +q);
+    const mes = hoy.getMonth() + 1, dia = hoy.getDate();
+    const puede = n => mes === 1 || (mes === 12 && n <= dia);
+    let ab = []; try { ab = JSON.parse(localStorage.getItem('adv') || '[]') } catch (e) { }
+    $('enc').textContent = 'Para ' + D.nombre + ' ❤️';
+    function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e }
+    function aviso(t) { const a = $('aviso'); a.textContent = t; a.classList.add('v'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('v'), 2800) }
+    D.regalos.forEach((r, i) => {
+      const n = i + 1, b = el('button', 'pu'); b.appendChild(el('span', '', n));
+      if (!puede(n)) b.classList.add('b'); if (mes === 12 && n === dia) b.classList.add('h'); if (ab.includes(n)) b.classList.add('a');
+      b.onclick = () => {
+        if (!puede(n)) { b.classList.remove('s'); void b.offsetWidth; b.classList.add('s'); aviso('Aún no, mi amor 😘 Este regalo se abre el ' + n + ' de diciembre'); return }
+        const t = $('tj'); t.innerHTML = '';
+        const x = el('button', 'x', '×'); x.onclick = () => $('modal').classList.remove('v');
+        t.append(x, el('div', 'd', 'Día ' + n), el('h3', '', r.titulo));
+        if (r.imagen) { const im = document.createElement('img'); im.src = BASE + 'fotos/' + r.imagen; im.onerror = () => im.replaceWith(el('div', 'e', r.emoji)); t.appendChild(im) }
+        else t.appendChild(el('div', 'e', r.emoji));
+        t.appendChild(el('p', '', r.texto)); $('modal').classList.add('v');
+        if (!ab.includes(n)) { ab.push(n); try { localStorage.setItem('adv', JSON.stringify(ab)) } catch (e) { } } b.classList.add('a');
+      }; $('grid').appendChild(b)
+    });
+    $('modal').onclick = e => { if (e.target.id === 'modal') $('modal').classList.remove('v') };
+
+    const au = new Audio(BASE + 'musica.mp3'); au.loop = true; au.volume = .5;
+    let on = false, syn = false, ctx = null, tm = null;
+    au.addEventListener('error', () => { syn = true; if (on) tocar() });
+    const F = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392 };
+    const M = [['E', 1], ['E', 1], ['E', 2], ['E', 1], ['E', 1], ['E', 2], ['E', 1], ['G', 1], ['C', 1.5], ['D', .5], ['E', 4], ['F', 1], ['F', 1], ['F', 1.5], ['F', .5], ['F', 1], ['E', 1], ['E', 1], ['E', .5], ['E', .5], ['E', 1], ['D', 1], ['D', 1], ['E', 1], ['D', 2], ['G', 2]];
+    function tocar() {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); let i = 0;
+      (function p() {
+        if (!on || !syn) return; const [nt, d] = M[i++ % M.length], t = d * .32, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = F[nt]; g.gain.setValueAtTime(.18, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + t);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + t); tm = setTimeout(p, t * 1000 + 40)
+      })()
+    }
+    function play() { on = true; $('mus').textContent = '🔊'; au.play().catch(() => { syn = true; tocar() }) }
+    $('mus').onclick = () => { if (on) { on = false; au.pause(); clearTimeout(tm); $('mus').textContent = '🔇' } else play() };
+    $('entrar').onclick = () => { $('portada').style.display = 'none'; $('app').style.display = 'block'; $('mus').style.display = 'block'; play() };
+
+    const cv = $('nieve'), c = cv.getContext('2d'); const fl = [];
+    const med = () => { cv.width = innerWidth; cv.height = innerHeight }; med(); addEventListener('resize', med);
+    for (let i = 0; i < 90; i++)fl.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 3 + 1, v: Math.random() + .4, o: Math.random() * 6 });
+    (function n() {
+      c.clearRect(0, 0, cv.width, cv.height); c.fillStyle = 'rgba(255,255,255,.85)';
+      fl.forEach(f => { f.y += f.v; f.o += .01; f.x += Math.sin(f.o) * .5; if (f.y > cv.height) { f.y = -5; f.x = Math.random() * cv.width } c.beginPath(); c.arc(f.x, f.y, f.r, 0, 7); c.fill() }); requestAnimationFrame(n)
+    })();
+  </script>
+</body>
+
+</html>

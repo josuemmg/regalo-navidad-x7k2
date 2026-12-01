@@ -1,0 +1,149 @@
+{
+  "nombre": "Mi Princesa Maria Jose",
+  "regalos": [
+    {
+      "titulo": "¡Empezamos!",
+      "texto": "Un almuerzo inolvidable. 🤗",
+      "emoji": "🤗",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupon",
+      "texto": "Un funko para ti, valido a tu eleccion 🎁",
+      "emoji": "🎁",
+      "imagen": ""
+    },
+    {
+      "titulo": "Mensaje de amor",
+      "texto": "Amo tu risa y cómo haces que cualquier día malo se vuelva bueno.",
+      "emoji": "😍",
+      "imagen": ""
+    },
+    {
+      "titulo": "Hamburgesa sorpresa",
+      "texto": "Valido para tu hamburgesa que tanto te gusta. 🍔",
+      "emoji": "🍔",
+      "imagen": ""
+    },
+    {
+      "titulo": "Nuestro recuerdo",
+      "texto": "Uno de mis recuerdos favoritos contigo. Ojalá hagamos mil más.",
+      "emoji": "📸",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón de masajito",
+      "texto": "Canjeable por un masaje de 10 minutos. Mis manos no son infinitas. 💆‍♀️",
+      "emoji": "💆‍♀️",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón de postre",
+      "texto": "Hoy te invito a tu postre favorito. 🍰",
+      "emoji": "🍰",
+      "imagen": ""
+    },
+    {
+      "titulo": "Promesa",
+      "texto": "Prometo escuchar tu historia favorita una vez más. 😂",
+      "emoji": "🤝",
+      "imagen": ""
+    },
+    {
+      "titulo": "Carta corta",
+      "texto": "Gracias por quedarte y elegirme cada día. Eres mi mejor regalo.",
+      "emoji": "💌",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón de desayuno",
+      "texto": "Desayuno sorpresa hecho por mí. Reclamos solo si no te gusta lo quemado. 🥞",
+      "emoji": "🥞",
+      "imagen": ""
+    },
+    {
+      "titulo": "Reto navideño",
+      "texto": "Mándame tu mejor cara de Grinch y te la cambio por un beso. 😝",
+      "emoji": "😝",
+      "imagen": ""
+    },
+    {
+      "titulo": "Lo que sueño",
+      "texto": "Sueño con viajes, risas y muchas navidades más a tu lado.",
+      "emoji": "✨",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón VIP",
+      "texto": "Hoy decides tú todo. Disfruta tu reinado, majestad. 👑",
+      "emoji": "👑",
+      "imagen": ""
+    },
+    {
+      "titulo": "Canción para ti",
+      "texto": "Esta canción me recuerda a ti. Escúchala pensando en mí.",
+      "emoji": "🎵",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón de abrazos",
+      "texto": "Vale por 5 abrazos de oso, cuando quieras y sin aviso. 🐻",
+      "emoji": "🐻",
+      "imagen": ""
+    },
+    {
+      "titulo": "Adivina",
+      "texto": "¿Lo más bonito del mundo está leyendo esto? Sí: tú.",
+      "emoji": "🥰",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cita sorpresa",
+      "texto": "Pronto tendremos una cita sorpresa. Te vas a divertir. 😉",
+      "emoji": "🌹",
+      "imagen": ""
+    },
+    {
+      "titulo": "Gracias",
+      "texto": "Gracias por tu paciencia y por aguantar mis chistes malos.",
+      "emoji": "🙏",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón de tarea",
+      "texto": "Hoy lavo yo los platos. Solo hoy. No te acostumbres. 🍽️",
+      "emoji": "🍽️",
+      "imagen": ""
+    },
+    {
+      "titulo": "Foto del año",
+      "texto": "Mira esta foto. ¿Ves lo hermosa que eres? Yo siempre lo veo.",
+      "emoji": "🖼️",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón de paseo",
+      "texto": "Caminata y chocolate caliente, hablando de todo y de nada. ☕",
+      "emoji": "☕",
+      "imagen": ""
+    },
+    {
+      "titulo": "Casi Navidad",
+      "texto": "Mi corazón ya está envuelto en papel de regalo... para ti. 🎀",
+      "emoji": "🎀",
+      "imagen": ""
+    },
+    {
+      "titulo": "Nochebuena",
+      "texto": "Mañana es Navidad, pero contigo todos los días son especiales.",
+      "emoji": "🌟",
+      "imagen": ""
+    },
+    {
+      "titulo": "¡FELIZ NAVIDAD!",
+      "texto": "Mi regalo final eres tú. Te amo con todo mi corazón. ❤️🎄",
+      "emoji": "🎅",
+      "imagen": ""
+    }
+  ]
+}
