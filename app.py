@@ -1,6 +1,6 @@
-import io, json, os, uuid, zipfile
+import json, os, uuid, sys
 from functools import wraps
-from flask import Flask, Response, redirect, render_template, request, send_file
+from flask import Flask, Response, redirect, render_template, request
 
 CLAVE = "amor2026"  # Clave del panel /admin (usuario: cualquiera). CÁMBIALA.
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -177,30 +177,14 @@ def admin():
     return render_template("admin.html", datos=d, musica=os.path.exists(MUSICA))
 
 
-@app.route("/exportar")
-@protegido
-def exportar():
-    d = cargar()
-    mem = io.BytesIO()
-    with zipfile.ZipFile(mem, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr(
-            "index.html",
-            render_template("calendario.html", datos=d, base="", prueba=False),
-        )
-        for r in d["regalos"]:
-            p = os.path.join(FOTOS, r["imagen"]) if r["imagen"] else ""
-            if p and os.path.exists(p):
-                z.write(p, "fotos/" + r["imagen"])
-        if os.path.exists(MUSICA):
-            z.write(MUSICA, "musica.mp3")
-    mem.seek(0)
-    return send_file(mem, as_attachment=True, download_name="calendario_adviento.zip")
-
-
 if __name__ == "__main__":
+    if "--build" in sys.argv:
+        from publicar_calendario import construir
+        construir()
+        sys.exit(0)
     cargar()
     print(
         "\n  Calendario:  http://localhost:5000\n  Panel:       http://localhost:5000/admin  (clave: %s)\n"
         % CLAVE
     )
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    app.run(host="127.0.0.1", port=5000, debug=False)

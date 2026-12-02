@@ -117,9 +117,9 @@
 
 <body>
     <h1>Panel del Calendario de Adviento</h1>
-    {% if request.args.get('ok') %}<div class="ok">¡Cambios guardados!</div>{% endif %}
+    {% if request.args.get('ok') %}<div class="ok">¡Cambios guardados en tu computadora! Ahora sube datos.json y static a GitHub para publicarlos.</div>{% endif %}
     <div class="top"><a href="/" target="_blank">Ver calendario</a><a href="/?dia=10" target="_blank" class="s">Probar
-            como si fuera 10 de diciembre</a><a href="/exportar" class="s">Descargar sitio (ZIP)</a></div>
+            como si fuera 10 de diciembre</a></div>
     <form method="post" enctype="multipart/form-data">
         <div class="caja">
             <h3>General</h3>
