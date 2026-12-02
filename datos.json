@@ -32,15 +32,9 @@
       "imagen": ""
     },
     {
-      "titulo": "Promesa",
-      "texto": "Prometo escuchar tu historia favorita una vez más. 😂",
-      "emoji": "🤝",
-      "imagen": ""
-    },
-    {
-      "titulo": "Cupón de masajito",
-      "texto": "Canjeable por un masaje de 10 minutos. Mis manos no son infinitas. 💆‍♀️",
-      "emoji": "💆‍♀️",
+      "titulo": "Cartita de amor",
+      "texto": "Gracias por quedarte y elegirme cada día. Eres mi mejor regalo.",
+      "emoji": "💌",
       "imagen": ""
     },
     {
@@ -50,15 +44,21 @@
       "imagen": ""
     },
     {
-      "titulo": "Carta corta",
-      "texto": "Gracias por quedarte y elegirme cada día. Eres mi mejor regalo.",
-      "emoji": "💌",
+      "titulo": "Cupón de desayuno",
+      "texto": "Desayuno sorpresa, valido a tu eleccion. 🥞",
+      "emoji": "🥞",
       "imagen": ""
     },
     {
-      "titulo": "Cupón de desayuno",
-      "texto": "Desayuno sorpresa hecho por mí. Reclamos solo si no te gusta lo quemado. 🥞",
-      "emoji": "🥞",
+      "titulo": "Promesa",
+      "texto": "Prometo escuchar tu historia favorita una vez más. 😂",
+      "emoji": "🤝",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón de masajito",
+      "texto": "Canjeable por un masaje de 10 minutos. Mis manos no son infinitas. 💆‍♀️",
+      "emoji": "💆‍♀️",
       "imagen": ""
     },
     {
@@ -110,9 +110,9 @@
       "imagen": ""
     },
     {
-      "titulo": "Cupón de tarea",
-      "texto": "Hoy lavo yo los platos. Solo hoy. No te acostumbres. 🍽️",
-      "emoji": "🍽️",
+      "titulo": "Cupón de película",
+      "texto": "Invitacion al Cine, valido a tu tiempo y eleccion. 🎬",
+      "emoji": "🎬",
       "imagen": ""
     },
     {
