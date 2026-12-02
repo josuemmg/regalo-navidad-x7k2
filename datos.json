@@ -38,8 +38,8 @@
       "imagen": ""
     },
     {
-      "titulo": "Cupón de postre",
-      "texto": "Valido para a tu postre favorito. 🍰",
+      "titulo": "Cupón de dulce",
+      "texto": "Valido para a tu eleccion de dulce favorito. 🍰",
       "emoji": "🍰",
       "imagen": ""
     },
@@ -51,14 +51,8 @@
     },
     {
       "titulo": "Promesa",
-      "texto": "Prometo escuchar tu historia favorita una vez más. 😂",
+      "texto": "Prometo escucharte siempre y apoyarte en todo lo que necesites. 🤝",
       "emoji": "🤝",
-      "imagen": ""
-    },
-    {
-      "titulo": "Cupón de masajito",
-      "texto": "Canjeable por un masaje de 10 minutos. Mis manos no son infinitas. 💆‍♀️",
-      "emoji": "💆‍♀️",
       "imagen": ""
     },
     {
@@ -86,14 +80,14 @@
       "imagen": ""
     },
     {
-      "titulo": "Cupón de abrazos",
-      "texto": "Vale por 5 abrazos de oso, cuando quieras y sin aviso. 🐻",
-      "emoji": "🐻",
+      "titulo": "Cupón para Sweet & Coffee",
+      "texto": "Valido para a tu eleccion amor.☕",
+      "emoji": "☕",
       "imagen": ""
     },
     {
       "titulo": "Adivina",
-      "texto": "¿Lo más bonito del mundo está leyendo esto? Sí: tú.",
+      "texto": "¿Lo más bonito del mundo está leyendo esto? Sí: tú mi vida hermosa.",
       "emoji": "🥰",
       "imagen": ""
     },
@@ -122,6 +116,12 @@
       "imagen": ""
     },
     {
+      "titulo": "FASHION FACE",
+      "texto": "Canjeable para que te sientas increíble y mas guapa de lo que eres. 💆‍♀️",
+      "emoji": "💆‍♀️",
+      "imagen": ""
+    },
+    {
       "titulo": "Cupón de paseo",
       "texto": "Caminata y juegos, hablando de todo y de nada. ☕",
       "emoji": "☕",
@@ -141,7 +141,7 @@
     },
     {
       "titulo": "¡FELIZ NAVIDAD!",
-      "texto": "Mi regalo final eres tú. Te amo con todo mi corazón. TE AMO❤️🎄",
+      "texto": "Mi regalo final eres tú. Te amo con todo mi corazón.❤️🎄",
       "emoji": "🎅",
       "imagen": ""
     }
