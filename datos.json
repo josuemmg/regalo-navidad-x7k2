@@ -3,13 +3,13 @@
   "regalos": [
     {
       "titulo": "¡Empezamos , se vieneeee, se vieneeee , Diciembreeeeeee!",
-      "texto": "Un almuerzo inolvidable. 🤗",
+      "texto": "Un almuerzo inolvidable con mi top. 🤗",
       "emoji": "🤗",
       "imagen": ""
     },
     {
       "titulo": "Cupon de regalo",
-      "texto": "Un funko para ti, valido a tu eleccion guapa🎁",
+      "texto": "Un funko para ti, valido a tu eleccion hermosa🎁",
       "emoji": "🎁",
       "imagen": ""
     },
@@ -26,15 +26,15 @@
       "imagen": ""
     },
     {
-      "titulo": "Nuestro recuerdo",
-      "texto": "Uno de mis recuerdos favoritos contigo. Ojalá hagamos mil más.",
-      "emoji": "📸",
-      "imagen": ""
-    },
-    {
       "titulo": "Cartita de amor",
       "texto": "Gracias por quedarte y elegirme cada día. Eres mi mejor regalo.",
       "emoji": "💌",
+      "imagen": ""
+    },
+    {
+      "titulo": "Adivina",
+      "texto": "¿Lo más bonito del mundo está leyendo esto? Sí: tú mi vida hermosa.",
+      "emoji": "🥰",
       "imagen": ""
     },
     {
@@ -57,7 +57,7 @@
     },
     {
       "titulo": "Reto navideño",
-      "texto": "Mándame tu mejor cara de Grinch y te la cambio por un beso. 😝",
+      "texto": "Mándame tu mejor cara de Grinch y te la cambio por uno igual. 😝",
       "emoji": "😝",
       "imagen": ""
     },
@@ -74,21 +74,21 @@
       "imagen": ""
     },
     {
-      "titulo": "Canción para ti",
+      "titulo": "Una Canción para ti",
       "texto": "Esta canción me recuerda a ti. Escúchala pensando en mí.",
       "emoji": "🎵",
       "imagen": ""
     },
     {
-      "titulo": "Cupón para Sweet & Coffee",
-      "texto": "Valido para a tu eleccion amor.☕",
-      "emoji": "☕",
+      "titulo": "Cupón para un bubble tea",
+      "texto": "Valido para a tu eleccion amor.🧋",
+      "emoji": "🧋",
       "imagen": ""
     },
     {
-      "titulo": "Adivina",
-      "texto": "¿Lo más bonito del mundo está leyendo esto? Sí: tú mi vida hermosa.",
-      "emoji": "🥰",
+      "titulo": "Bello recuerdo",
+      "texto": "Uno de mis recuerdos favoritos contigo. Ojalá hagamos mil más.",
+      "emoji": "📸",
       "imagen": ""
     },
     {
@@ -118,13 +118,13 @@
     {
       "titulo": "FASHION FACE",
       "texto": "Canjeable para que te sientas increíble y mas guapa de lo que eres. 💆‍♀️",
-      "emoji": "💆‍♀️",
+      "emoji": "💆‍♀️$20",
       "imagen": ""
     },
     {
-      "titulo": "Cupón de paseo",
-      "texto": "Caminata y juegos, hablando de todo y de nada. ☕",
-      "emoji": "☕",
+      "titulo": "Cupón de chucheria",
+      "texto": "valido a tu tiempo y eleccion princesa. Maximo 1 chucheria. 🍬",
+      "emoji": "🍬",
       "imagen": ""
     },
     {
@@ -140,7 +140,7 @@
       "imagen": ""
     },
     {
-      "titulo": "¡FELIZ NAVIDAD!",
+      "titulo": "¡FELIZ NAVIDAD MI AMOR!",
       "texto": "Mi regalo final eres tú. Te amo con todo mi corazón.❤️🎄",
       "emoji": "🎅",
       "imagen": ""
