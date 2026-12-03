@@ -346,88 +346,32 @@
       display: none
     }
 
-    /* ===== Efecto romántico (día especial) ===== */
-    #romance {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 1.5s;
-      background: radial-gradient(ellipse at 50% 0%, rgba(255, 77, 109, .45), transparent 60%),
-        radial-gradient(ellipse at 50% 100%, rgba(201, 24, 74, .45), transparent 60%),
-        linear-gradient(180deg, rgba(90, 20, 60, 0), rgba(90, 20, 60, .4))
-    }
-
-    #romance.v {
-      opacity: 1
-    }
-
-    #romance::after {
-      content: "";
+    /* ===== Efecto romántico dentro de la tarjeta ===== */
+    .tj .besos {
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, .14) 50%, transparent 60%);
-      background-size: 250% 100%;
-      animation: brillo 6s linear infinite
-    }
-
-    @keyframes brillo {
-      from {
-        background-position: 150% 0
-      }
-
-      to {
-        background-position: -150% 0
-      }
-    }
-
-    #sticker {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 45;
-      font-size: clamp(70px, 18vw, 110px);
       pointer-events: none;
-      opacity: 0;
-      transition: opacity .6s;
-      filter: drop-shadow(0 0 18px #ff4d6d);
-      animation: baile 1.6s ease-in-out infinite
+      overflow: hidden;
+      border-radius: 22px;
+      z-index: 3
     }
 
-    #sticker.v {
-      opacity: 1
-    }
-
-    @keyframes baile {
-
-      0%,
-      100% {
-        transform: rotate(-8deg) scale(1)
-      }
-
-      50% {
-        transform: rotate(8deg) scale(1.12)
-      }
-    }
-
-    .beso {
-      position: fixed;
-      z-index: 44;
-      pointer-events: none;
+    .tj .beso {
+      position: absolute;
+      bottom: -10px;
       margin: 0;
-      font-size: clamp(22px, 5vw, 36px);
-      animation: subir var(--d) ease-out forwards
+      font-size: clamp(18px, 4vw, 26px);
+      animation: subirDentro var(--d) ease-out forwards
     }
 
-    @keyframes subir {
+    @keyframes subirDentro {
       from {
         transform: translate(0, 0) rotate(0);
         opacity: 1
       }
 
       to {
-        transform: translate(var(--x), var(--y)) rotate(var(--r));
+        transform: translate(var(--x), calc(var(--y) * -1)) rotate(var(--r));
         opacity: 0
       }
     }
@@ -522,7 +466,7 @@
         else t.appendChild(el('div', 'e', r.emoji));
         t.appendChild(el('p', '', r.texto)); $('modal').classList.add('v');
         ponerCancionDelDia(r, t);
-        if (r.efecto === 'besos') lanzarBesos();
+        if (r.efecto === 'besos') lanzarBesos(t);
         if (!ab.includes(n)) { ab.push(n); try { localStorage.setItem('adv', JSON.stringify(ab)) } catch (e) { } } b.classList.add('a');
       }; $('grid').appendChild(b)
     });
@@ -536,7 +480,8 @@
     }
 
 
-    const au = new Audio(BASE + 'musica.mp3'); au.loop = true; au.volume = .5;
+    //const au = new Audio(BASE + 'musica.mp3'); au.loop = true; au.volume = .5;
+    const au = new Audio(BASE + 'fotos/musica/Justin_Bieber_Mistletoe.mp4'); au.loop = true; au.volume = .5;
     let on = false, syn = false, ctx = null, tm = null;
     au.addEventListener('error', () => { syn = true; if (on) tocar() });
     const F = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392 };
@@ -562,29 +507,27 @@
     })();
   </script>
   <script>
-    function lanzarBesos() {
-      let rom = document.getElementById('romance');
-      if (!rom) {
-        rom = document.createElement('div'); rom.id = 'romance'; document.body.appendChild(rom);
-        const s = document.createElement('div'); s.id = 'sticker'; s.textContent = '🥰'; document.body.appendChild(s);
+    function lanzarBesos(tarjeta) {
+      let capa = tarjeta.querySelector('.besos');
+      if (!capa) {
+        capa = document.createElement('div');
+        capa.className = 'besos';
+        tarjeta.prepend(capa);
       }
-      const st = document.getElementById('sticker');
-      rom.classList.add('v'); st.classList.add('v');
       let n = 0;
       const t = setInterval(() => {
-        const r = st.getBoundingClientRect(), b = document.createElement('div');
+        const b = document.createElement('span');
         b.className = 'beso';
-        b.textContent = ['💋', '😘', '💕', '💖'][n % 4];
-        b.style.left = (r.left + r.width / 2) + 'px';
-        b.style.top = r.top + 'px';
-        b.style.setProperty('--x', -(60 + Math.random() * 180) + 'px');
-        b.style.setProperty('--y', -(220 + Math.random() * 260) + 'px');
-        b.style.setProperty('--r', (Math.random() * 90 - 45) + 'deg');
-        b.style.setProperty('--d', (1.8 + Math.random() * 1.2) + 's');
-        document.body.appendChild(b);
-        setTimeout(() => b.remove(), 3200);
-        if (++n >= 40) clearInterval(t);
-      }, 140);
+        b.textContent = ['💋', '😘', '💕', '💖', '❤️'][n % 5];
+        b.style.left = (10 + Math.random() * 80) + '%';
+        b.style.setProperty('--x', (Math.random() * 60 - 30) + 'px');
+        b.style.setProperty('--y', (180 + Math.random() * 220) + 'px');
+        b.style.setProperty('--r', (Math.random() * 80 - 40) + 'deg');
+        b.style.setProperty('--d', (2 + Math.random() * 1.5) + 's');
+        capa.appendChild(b);
+        setTimeout(() => b.remove(), 3600);
+        if (++n >= 30) clearInterval(t);
+      }, 180);
     }
   </script>
 </body>

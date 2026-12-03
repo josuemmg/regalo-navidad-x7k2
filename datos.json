@@ -4,39 +4,33 @@
     {
       "titulo": "¡Empezamos , se vieneeee, se vieneeee , Diciembreeeeeee!",
       "texto": "Un almuerzo inolvidable con mi top guapa.🤗",
-      "emoji": "🤗",
-      "imagen": "",
-      "audio": "Toda_Una_Vida.mp4"
+      "emoji": "🤗"
     },
     {
       "titulo": "Cupon de Regalo",
-      "texto": "Un funko, valido a tu eleccion hermosa. 🎁",
+      "texto": "Eres la luz que enciende mis días,\nla calma que llega cuando todo se nubla,\nla razón por la que sonrío sin motivo\ny la palabra más bonita que conozco.\nTe amo, mi vida hermosa. 🥰",
       "emoji": "🎁",
-      "imagen": ""
+      "efecto": "besos"
     },
     {
       "titulo": "Mensaje de Amor",
       "texto": "Amo tu sonrisa y cuando me das abrazos, me hace sentir muy feliz.🤗",
-      "emoji": "😍",
-      "imagen": ""
+      "emoji": "😍"
     },
     {
       "titulo": "Hamburgesa sorpresa",
       "texto": "Valido para tu hamburgesa que tanto te gusta. 🍔",
-      "emoji": "🍔",
-      "imagen": ""
+      "emoji": "🍔"
     },
     {
       "titulo": "Cartita de amor",
       "texto": "Gracias por quedarte y elegirme cada día. Eres mi Felicidad 🥰.",
-      "emoji": "💌",
-      "imagen": ""
+      "emoji": "💌"
     },
     {
-      "titulo": "Adivina",
-      "texto": "¿Lo más bonito del mundo está leyendo esto? Sí: tú mi vida hermosa.",
-      "emoji": "🥰",
-      "imagen": ""
+      "titulo": "Un poema para ti",
+      "texto": "Eres la luz que enciende mis días,\nla calma que llega cuando todo se nubla,\nla razón por la que sonrío sin motivo\ny la palabra más bonita que conozco.\nTe amo, mi vida hermosa. 🥰",
+      "emoji": "🥰"
     },
     {
       "titulo": "Hoy celebramos un mes más juntos, Mi Amor 😍",
@@ -60,7 +54,6 @@
       "titulo": "Una Canción para ti",
       "texto": "Esta canción me recuerda a ti. Escúchala pensando en mí.",
       "emoji": "🎵",
-      "imagen": "",
       "audio": "Toda_Una_Vida.mp4"
     },
     {
