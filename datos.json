@@ -2,7 +2,7 @@
   "nombre": "Mi Princesa Maria Jose",
   "regalos": [
     {
-      "titulo": "¡Empezamos , se vieneeee, se vieneeee , Diciembreeeeeee! 🎄",
+      "titulo": "¡Se vieneeee, se vieneeee , Diciembreeeeeee! 🎄",
       "texto": "Un almuerzo inolvidable con mi top guapa. 🤗",
       "emoji": "🤗",
       "imagen": ""
@@ -58,7 +58,7 @@
     },
     {
       "titulo": "Una Canción para ti",
-      "texto": "Esta canción me recuerda a ti. Escúchala pensando en mí.",
+      "texto": "Esta canción me recuerda a ti.\nTe la dedico con mucho amor. 🌹",
       "emoji": "🎵",
       "imagen": "",
       "audio": "Toda_Una_Vida.mp4"
@@ -71,7 +71,7 @@
     },
     {
       "titulo": "Bello recuerdo",
-      "texto": "Uno de mis recuerdos favoritos contigo. Ojalá hagamos mil más.",
+      "texto": "Uno de mis recuerdos favoritos contigo.\nOjalá hagamos mil más. 📸",
       "emoji": "📸",
       "imagen": ""
     },
@@ -136,7 +136,7 @@
       "imagen": ""
     },
     {
-      "titulo": "Nochebuena",
+      "titulo": "NOCHEBUENA",
       "texto": "Mañana es Navidad, pero contigo todos los días son especiales. 🎄",
       "emoji": "🌟",
       "imagen": ""
