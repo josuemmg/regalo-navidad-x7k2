@@ -5,12 +5,14 @@
       "titulo": "¡Empezamos , se vieneeee, se vieneeee , Diciembreeeeeee!",
       "texto": "Un almuerzo inolvidable con mi top guapa.🤗",
       "emoji": "🤗",
+      "imagen": "",
       "audio": "Toda_Una_Vida.mp4"
     },
     {
       "titulo": "Cupon de Regalo",
       "texto": "Un funko, valido a tu eleccion hermosa. 🎁",
-      "emoji": "🎁"
+      "emoji": "🎁",
+      "imagen": ""
     },
     {
       "titulo": "Mensaje de Amor",
@@ -58,6 +60,7 @@
       "titulo": "Una Canción para ti",
       "texto": "Esta canción me recuerda a ti. Escúchala pensando en mí.",
       "emoji": "🎵",
+      "imagen": "",
       "audio": "Toda_Una_Vida.mp4"
     },
     {
