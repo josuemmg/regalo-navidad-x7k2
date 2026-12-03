@@ -463,22 +463,78 @@
     $('enc').textContent = 'Para ' + D.nombre + ' ❤️';
     function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e }
     function aviso(t) { const a = $('aviso'); a.textContent = t; a.classList.add('v'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('v'), 2800) }
+    let cancionDelDia = null;
+    let reanudarFondo = false;
+
+    function detenerCancionDelDia() {
+      if (cancionDelDia) {
+        cancionDelDia.pause();
+        cancionDelDia.removeAttribute('src');
+        cancionDelDia.load();
+        cancionDelDia = null;
+      }
+    }
+
+    function ponerCancionDelDia(regalo, tarjeta) {
+      detenerCancionDelDia();
+
+      if (!regalo.audio) return;
+
+      // Detiene la música de fondo para que no se mezclen.
+      reanudarFondo = on;
+      on = false;
+      au.pause();
+      clearTimeout(tm);
+
+      const reproductor = document.createElement('audio');
+      reproductor.controls = true;
+      reproductor.preload = 'metadata';
+      reproductor.style.width = '100%';
+      reproductor.style.marginTop = '18px';
+      reproductor.style.position = 'relative';
+      reproductor.style.zIndex = '3';
+
+      reproductor.src =
+        //BASE + 'canciones/' +
+        BASE + 'fotos/musica/' +
+        encodeURIComponent(regalo.audio) +
+        '?v=' + Date.now();
+
+      tarjeta.appendChild(reproductor);
+      cancionDelDia = reproductor;
+
+      // Si el navegador bloquea el inicio automático,
+      // ella podrá pulsar Play dentro del recuadro.
+      reproductor.play().catch(() => {
+        aviso('Pulsa ▶ en el recuadro para escuchar tu canción ❤️');
+      });
+    }
     D.regalos.forEach((r, i) => {
       const n = i + 1, b = el('button', 'pu'); b.appendChild(el('span', '', n));
       if (!puede(n)) b.classList.add('b'); if (mes === 12 && n === dia) b.classList.add('h'); if (ab.includes(n)) b.classList.add('a');
       b.onclick = () => {
         if (!puede(n)) { b.classList.remove('s'); void b.offsetWidth; b.classList.add('s'); aviso('Aún no, mi amor 😘 Este regalo se abre el ' + n + ' de diciembre'); return }
         const t = $('tj'); t.innerHTML = '';
-        const x = el('button', 'x', '×'); x.onclick = () => $('modal').classList.remove('v');
+        const x = el('button', 'x', '×'); x.onclick = () => cerrar();
+        //const x = el('button', 'x', '×'); x.onclick = () => $('modal').classList.remove('v');
         t.append(x, el('div', 'd', 'Día ' + n), el('h3', '', r.titulo));
         if (r.imagen) { const im = document.createElement('img'); im.src = BASE + 'fotos/' + r.imagen; im.onerror = () => im.replaceWith(el('div', 'e', r.emoji)); t.appendChild(im) }
         else t.appendChild(el('div', 'e', r.emoji));
         t.appendChild(el('p', '', r.texto)); $('modal').classList.add('v');
+        ponerCancionDelDia(r, t);
         if (r.efecto === 'besos') lanzarBesos();
         if (!ab.includes(n)) { ab.push(n); try { localStorage.setItem('adv', JSON.stringify(ab)) } catch (e) { } } b.classList.add('a');
       }; $('grid').appendChild(b)
     });
-    $('modal').onclick = e => { if (e.target.id === 'modal') $('modal').classList.remove('v') };
+    //$('modal').onclick = e => { if (e.target.id === 'modal') $('modal').classList.remove('v') };
+    $('modal').onclick = e => { if (e.target.id === 'modal') cerrar() };
+
+    function cerrar() {
+      detenerCancionDelDia();
+      if (reanudarFondo) { reanudarFondo = false; play(); }
+      $('modal').classList.remove('v');
+    }
+
 
     const au = new Audio(BASE + 'musica.mp3'); au.loop = true; au.volume = .5;
     let on = false, syn = false, ctx = null, tm = null;
