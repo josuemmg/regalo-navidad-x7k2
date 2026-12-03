@@ -464,7 +464,7 @@
         t.append(x, el('div', 'd', 'Día ' + n), el('h3', '', r.titulo));
         if (r.imagen) { const im = document.createElement('img'); im.src = BASE + 'fotos/' + r.imagen; im.onerror = () => im.replaceWith(el('div', 'e', r.emoji)); t.appendChild(im) }
         else t.appendChild(el('div', 'e', r.emoji));
-        t.appendChild(el('p', '', r.texto)); $('modal').classList.add('v');
+        const p = el('p'); r.texto.split('\n').forEach((l, k) => { if (k) p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode(l)) }); t.appendChild(p); $('modal').classList.add('v');
         ponerCancionDelDia(r, t);
         if (r.efecto === 'besos') lanzarBesos(t);
         if (!ab.includes(n)) { ab.push(n); try { localStorage.setItem('adv', JSON.stringify(ab)) } catch (e) { } } b.classList.add('a');
