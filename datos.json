@@ -4,18 +4,16 @@
     {
       "titulo": "¡Empezamos , se vieneeee, se vieneeee , Diciembreeeeeee!",
       "texto": "Un almuerzo inolvidable con mi top. 🤗",
-      "emoji": "🤗",
-      "imagen": ""
+      "emoji": "🤗"
     },
     {
       "titulo": "Cupon de Regalo",
       "texto": "Un funko para ti, valido a tu eleccion hermosa. 🎁",
-      "emoji": "🎁",
-      "imagen": ""
+      "emoji": "🎁"
     },
     {
       "titulo": "Mensaje de Amor",
-      "texto": "Amo tu sonrisa y cuando me das abrazos, me hace sentir muy feliz.",
+      "texto": "Amo tu sonrisa y cuando me das abrazos, me hace sentir muy feliz.🤗",
       "emoji": "😍",
       "imagen": ""
     },
@@ -27,7 +25,7 @@
     },
     {
       "titulo": "Cartita de amor",
-      "texto": "Gracias por quedarte y elegirme cada día. Eres mi mejor regalo.",
+      "texto": "Gracias por quedarte y elegirme cada día. Eres mi Felicidad 🥰.",
       "emoji": "💌",
       "imagen": ""
     },
@@ -38,15 +36,9 @@
       "imagen": ""
     },
     {
-      "titulo": "Cupón de dulce",
-      "texto": "Valido para a tu eleccion de dulce favorito. 🍰",
-      "emoji": "🍰",
-      "imagen": ""
-    },
-    {
-      "titulo": "Cupón de desayuno",
-      "texto": "Desayuno sorpresa, valido a tu eleccion. 🥞",
-      "emoji": "🥞",
+      "titulo": "Hoy celebramos un mes más juntos, Mi Amor 😍",
+      "texto": "Cada mes contigo es una razón más para sonreír. Gracias por tu cariño, tus abrazos y por hacer que cada día se sienta como una pequeña aventura. Por nuestro mes, vamos a Mami T, porque contigo hasta lo más sencillo se vuelve especial. 💕",
+      "emoji": "🥰💌",
       "imagen": ""
     },
     {
@@ -57,20 +49,8 @@
     },
     {
       "titulo": "Reto navideño",
-      "texto": "Mándame tu mejor cara de Grinch y te la cambio por uno igual. 😝",
+      "texto": "Mándame tu mejor cara de Grinch y te la cambio por un helado 😝",
       "emoji": "😝",
-      "imagen": ""
-    },
-    {
-      "titulo": "Lo que sueño",
-      "texto": "Sueño con viajes, risas y muchas navidades más a tu lado.",
-      "emoji": "✨",
-      "imagen": ""
-    },
-    {
-      "titulo": "Cupón VIP",
-      "texto": "Hoy decides tú todo. Disfruta tu reinado, majestad. 👑",
-      "emoji": "👑",
       "imagen": ""
     },
     {
@@ -80,15 +60,33 @@
       "imagen": ""
     },
     {
-      "titulo": "Cupón para un bubble tea",
-      "texto": "Valido para a tu eleccion amor.🧋",
-      "emoji": "🧋",
+      "titulo": "Cupón de dulce",
+      "texto": "Valido para a tu eleccion de dulce favorito. 🍰",
+      "emoji": "🍰",
       "imagen": ""
     },
     {
       "titulo": "Bello recuerdo",
       "texto": "Uno de mis recuerdos favoritos contigo. Ojalá hagamos mil más.",
       "emoji": "📸",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón de película",
+      "texto": "Invitacion al Cine, valido a tu tiempo y eleccion. 🎬",
+      "emoji": "🎬",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón de desayuno",
+      "texto": "Desayuno sorpresa, valido a tu eleccion. 🥞",
+      "emoji": "🥞",
+      "imagen": ""
+    },
+    {
+      "titulo": "Cupón VIP",
+      "texto": "Hoy decides tú todo. Disfruta tu reinado, majestad. 👑",
+      "emoji": "👑",
       "imagen": ""
     },
     {
@@ -104,21 +102,21 @@
       "imagen": ""
     },
     {
-      "titulo": "Cupón de película",
-      "texto": "Invitacion al Cine, valido a tu tiempo y eleccion. 🎬",
-      "emoji": "🎬",
-      "imagen": ""
-    },
-    {
-      "titulo": "Foto del año",
-      "texto": "Mira esta foto. ¿Ves lo hermosa que eres? Yo siempre lo veo.",
-      "emoji": "🖼️",
+      "titulo": "Cupón para un bubble tea",
+      "texto": "Valido para a tu eleccion amor.🧋",
+      "emoji": "🧋",
       "imagen": ""
     },
     {
       "titulo": "FASHION FACE",
       "texto": "Canjeable para que te sientas increíble y mas guapa de lo que eres. 💆‍♀️",
       "emoji": "💆‍♀️$20",
+      "imagen": ""
+    },
+    {
+      "titulo": "Foto del año",
+      "texto": "Mira esta foto. ¿Ves lo hermosa que eres? Yo siempre lo veo.",
+      "emoji": "🖼️",
       "imagen": ""
     },
     {
@@ -142,7 +140,7 @@
     {
       "titulo": "¡FELIZ NAVIDAD MI AMOR!",
       "texto": "Mi regalo final eres tú. Te amo con todo mi corazón.❤️🎄",
-      "emoji": "🎅",
+      "emoji": "🎅🎀🌟",
       "imagen": ""
     }
   ]

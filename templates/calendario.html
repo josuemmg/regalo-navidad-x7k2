@@ -345,6 +345,92 @@
       background: rgba(255, 255, 255, .9);
       display: none
     }
+
+    /* ===== Efecto romántico (día especial) ===== */
+    #romance {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.5s;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 77, 109, .45), transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(201, 24, 74, .45), transparent 60%),
+        linear-gradient(180deg, rgba(90, 20, 60, 0), rgba(90, 20, 60, .4))
+    }
+
+    #romance.v {
+      opacity: 1
+    }
+
+    #romance::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, .14) 50%, transparent 60%);
+      background-size: 250% 100%;
+      animation: brillo 6s linear infinite
+    }
+
+    @keyframes brillo {
+      from {
+        background-position: 150% 0
+      }
+
+      to {
+        background-position: -150% 0
+      }
+    }
+
+    #sticker {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 45;
+      font-size: clamp(70px, 18vw, 110px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .6s;
+      filter: drop-shadow(0 0 18px #ff4d6d);
+      animation: baile 1.6s ease-in-out infinite
+    }
+
+    #sticker.v {
+      opacity: 1
+    }
+
+    @keyframes baile {
+
+      0%,
+      100% {
+        transform: rotate(-8deg) scale(1)
+      }
+
+      50% {
+        transform: rotate(8deg) scale(1.12)
+      }
+    }
+
+    .beso {
+      position: fixed;
+      z-index: 44;
+      pointer-events: none;
+      margin: 0;
+      font-size: clamp(22px, 5vw, 36px);
+      animation: subir var(--d) ease-out forwards
+    }
+
+    @keyframes subir {
+      from {
+        transform: translate(0, 0) rotate(0);
+        opacity: 1
+      }
+
+      to {
+        transform: translate(var(--x), var(--y)) rotate(var(--r));
+        opacity: 0
+      }
+    }
   </style>
 </head>
 
@@ -388,6 +474,7 @@
         if (r.imagen) { const im = document.createElement('img'); im.src = BASE + 'fotos/' + r.imagen; im.onerror = () => im.replaceWith(el('div', 'e', r.emoji)); t.appendChild(im) }
         else t.appendChild(el('div', 'e', r.emoji));
         t.appendChild(el('p', '', r.texto)); $('modal').classList.add('v');
+        if (r.efecto === 'besos') lanzarBesos();
         if (!ab.includes(n)) { ab.push(n); try { localStorage.setItem('adv', JSON.stringify(ab)) } catch (e) { } } b.classList.add('a');
       }; $('grid').appendChild(b)
     });
@@ -417,6 +504,32 @@
       c.clearRect(0, 0, cv.width, cv.height); c.fillStyle = 'rgba(255,255,255,.85)';
       fl.forEach(f => { f.y += f.v; f.o += .01; f.x += Math.sin(f.o) * .5; if (f.y > cv.height) { f.y = -5; f.x = Math.random() * cv.width } c.beginPath(); c.arc(f.x, f.y, f.r, 0, 7); c.fill() }); requestAnimationFrame(n)
     })();
+  </script>
+  <script>
+    function lanzarBesos() {
+      let rom = document.getElementById('romance');
+      if (!rom) {
+        rom = document.createElement('div'); rom.id = 'romance'; document.body.appendChild(rom);
+        const s = document.createElement('div'); s.id = 'sticker'; s.textContent = '🥰'; document.body.appendChild(s);
+      }
+      const st = document.getElementById('sticker');
+      rom.classList.add('v'); st.classList.add('v');
+      let n = 0;
+      const t = setInterval(() => {
+        const r = st.getBoundingClientRect(), b = document.createElement('div');
+        b.className = 'beso';
+        b.textContent = ['💋', '😘', '💕', '💖'][n % 4];
+        b.style.left = (r.left + r.width / 2) + 'px';
+        b.style.top = r.top + 'px';
+        b.style.setProperty('--x', -(60 + Math.random() * 180) + 'px');
+        b.style.setProperty('--y', -(220 + Math.random() * 260) + 'px');
+        b.style.setProperty('--r', (Math.random() * 90 - 45) + 'deg');
+        b.style.setProperty('--d', (1.8 + Math.random() * 1.2) + 's');
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 3200);
+        if (++n >= 40) clearInterval(t);
+      }, 140);
+    }
   </script>
 </body>
 
