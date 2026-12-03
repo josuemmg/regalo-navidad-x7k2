@@ -480,8 +480,22 @@
     }
 
 
-    //const au = new Audio(BASE + 'musica.mp3'); au.loop = true; au.volume = .5;
-    const au = new Audio(BASE + 'fotos/musica/Justin_Bieber_Mistletoe.mp4'); au.loop = true; au.volume = .5;
+    // Lista con tus dos canciones de fondo (verifica que coincidan exacto con tu carpeta)
+    const playlist = [
+      BASE + 'fotos/musica/Justin_Bieber_Mistletoe.mp4',
+      BASE + 'fotos/musica/All_I_Want_For_Christmas_Is_You.mp4'
+    ];
+    let pistaActual = 0;
+
+    const au = new Audio(playlist[pistaActual]);
+    au.volume = .5;
+
+    au.addEventListener('ended', () => {
+      pistaActual = (pistaActual + 1) % playlist.length;
+      au.src = playlist[pistaActual];
+      au.play().catch(() => { });
+    });
+
     let on = false, syn = false, ctx = null, tm = null;
     au.addEventListener('error', () => { syn = true; if (on) tocar() });
     const F = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392 };
