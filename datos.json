@@ -5,7 +5,7 @@
       "titulo": "¡Se vieneeee, se vieneeee , Diciembreeeeeee! 🎄",
       "texto": "Un almuerzo inolvidable con mi top guapa. 🤗",
       "emoji": "🤗",
-      "imagen": ""
+      "imagen": "salsa.png"
     },
     {
       "titulo": "Cupon de Regalo",
@@ -57,15 +57,15 @@
       "imagen": ""
     },
     {
-      "titulo": "Una Canción para ti",
-      "texto": "Esta canción me recuerda a ti.\nTe la dedico con mucho amor. 🌹",
+      "titulo": "Una Canción para Ti",
+      "texto": "La letras me recuerda a nuestro amor.\nTe la dedico con mucho cariño. 🌹",
       "emoji": "🎵",
-      "imagen": "",
+      "imagen": "salsa.png",
       "audio": "Toda_Una_Vida.mp4"
     },
     {
       "titulo": "Cupón de dulce",
-      "texto": "Valido para a tu eleccion de dulce favorito. 🍰",
+      "texto": "Valido para elegir la que mas desee. 🍰",
       "emoji": "🍰",
       "imagen": ""
     },
@@ -82,8 +82,8 @@
       "imagen": ""
     },
     {
-      "titulo": "Cupón de desayuno",
-      "texto": "Desayuno sorpresa, valido a tu eleccion. 🥞",
+      "titulo": "Cupón de Desayuno",
+      "texto": "Un desayuno sorpresa, valido a tu eleccion. 🥞",
       "emoji": "🥞",
       "imagen": ""
     },
