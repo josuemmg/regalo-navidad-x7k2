@@ -15,11 +15,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publicar:
+  construir:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -27,25 +24,34 @@ jobs:
       - name: Preparar Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Preparar mensajes, fotos, música y diseño
+      - name: Generar el sitio
         run: python app.py --build
 
-      - name: Verificar carpeta de salida
-        run: ls -la _site
+      - name: Verificar que se generó el sitio
+        run: |
+          test -f _site/index.html
+          ls -la _site
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5
 
-      - name: Preparar sitio publicado
+      - name: Subir artefacto de Pages
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publicar calendario
         id: deployment
         uses: actions/deploy-pages@v4
